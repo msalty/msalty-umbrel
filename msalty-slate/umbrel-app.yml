@@ -1,0 +1,63 @@
+manifestVersion: 2.0
+id: msalty-slate
+storage:
+  dataRoot: data
+environment:
+  - name: SLATE_URL
+    services:
+      - web
+    note: >-
+      The HTTPS address your reverse proxy serves Slate at, such as https://notes.example.com. The admin page shows it to new users as their sync address. Leave empty to show the address the admin page was opened at.
+category: files
+name: Slate
+icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
+version: "0.0.2"
+tagline: Local-first Markdown notes, synced to a vault on your Umbrel
+description: >-
+  ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
+
+
+  Slate is a local-first Markdown notes app: Apple Notes' layout, Obsidian's linking, and plain .md files in a folder you own. It runs installed on Windows, macOS, Linux, Android and iOS, and works offline. This app serves Slate and a WebDAV vault for each person from one address, and keeps their notes in Umbrel's app data, so Umbrel's backups include them.
+
+
+  Getting started:
+
+
+  - Open the app and sign in to the admin page as admin, with the password Umbrel shows. Add a user: the page shows their password once.
+
+  - In Slate, open Settings → Sync → WebDAV and enter https://<your address>/dav/<name>/ with that user's name and password.
+
+
+  Nginx Proxy Manager settings for the proxy host:
+
+
+  - Advanced: client_max_body_size 0; so attachments of any size upload.
+
+  - Cache Assets off, so updates reach every device.
+
+  - A custom location for /admin that allows only your LAN (allow 192.168.0.0/16; deny all;). The admin password still applies.
+
+
+  Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
+releaseNotes: ""
+
+developer: msalty
+website: https://github.com/msalty/slate
+dependencies: []
+repo: https://github.com/msalty/slate
+support: https://github.com/msalty/slate/issues
+
+port: 1124
+gallery:
+  - https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/screenshots/01-editor.png
+  - https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/screenshots/05-light.png
+  - https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/screenshots/10-phone-notes.png
+path: "/admin"
+requiresHttps: true
+
+defaultUsername: admin
+defaultPassword: ""
+deterministicPassword: true
+
+submitter: msalty
+submission: https://github.com/msalty/msalty-umbrel
