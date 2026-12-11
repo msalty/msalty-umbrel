@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.2"
+version: "0.0.3"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -27,6 +27,8 @@ description: >-
 
   - In Slate, open Settings → Sync → WebDAV and enter https://<your address>/dav/<name>/ with that user's name and password.
 
+  - To keep several vaults for one person, such as Work and Personal, add vault folders to their account on the admin page, and enter a folder's name in Slate under "Vault folder on the server".
+
 
   Nginx Proxy Manager settings for the proxy host:
 
@@ -39,7 +41,13 @@ description: >-
 
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
-releaseNotes: ""
+releaseNotes: >-
+  A new admin page in Slate's own look, with light and dark themes, and laid out for phones.
+
+
+  - Copy buttons for each user's server URL, and for the password and connection details after adding a user or resetting a password.
+
+  - Vault folders: give one person several vaults, such as Work and Personal, each synced by its own Slate vault through "Vault folder on the server". Removing one moves it to the archive; nothing is erased.
 
 developer: msalty
 website: https://github.com/msalty/slate
