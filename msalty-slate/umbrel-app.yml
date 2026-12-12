@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.4"
+version: "0.0.6"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -42,7 +42,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  Resetting a password on the admin page can now set one you type, as well as generate one. A Show button lets you check a typed password before setting it.
+  The admin page now has an Open Slate link in its header, and a Server section showing the app's version and the free space on the disk that holds your notes. It warns when that disk is nearly full.
 
 developer: msalty
 website: https://github.com/msalty/slate
