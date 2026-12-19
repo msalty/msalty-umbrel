@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.7"
+version: "0.0.9"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -42,7 +42,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  Slate now offers to install itself as an app where the browser can. On an iPhone or iPad it explains how to add it to the Home Screen, which keeps Safari from clearing your notes after seven days without a visit. The Home Screen app starts empty: connect it to this server and your notes sync in.
+  Table cells can now be highlighted, one at a time or a whole row or column at once, from the table menu or with ⌘⇧H in a cell. New installs open notes in rich text; if you have already chosen a mode, you keep it. In rich text a note's hidden properties can no longer be reached from the keyboard: Backspace at the start of the first line no longer spills them onto the page, and Select All followed by Delete or Paste keeps them. A number after # is no longer a tag, a Markdown link to a heading jumps to that heading, and a link to an attachment such as a PDF opens it in the viewer instead of as an empty note.
 
 developer: msalty
 website: https://github.com/msalty/slate
