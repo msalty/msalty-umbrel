@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.10"
+version: "0.0.11"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -42,7 +42,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  Slate's own folder in each vault is now .backstage/ instead of backstage/, the way Obsidian keeps .obsidian/, so other apps that open a vault leave it out. Existing vaults move across by themselves after their first sync, and links follow. Slate now stops a sync with an error, changing nothing, if a server lists none of a .backstage/ folder it has already synced, instead of deleting it everywhere. Leading dots are taken off note, folder and attachment names. The recovery kit finds the keyring in either folder. Update Slate Bridge too, so meetings go to .backstage/calendar/.
+  The admin page now shows a QR code for each user's vault and each vault folder: scan it on a phone and Slate opens with the server, user and vault folder filled in, ready for the password, which is never in the code. With a vault open in two windows at once, such as the installed app and Chrome on Android, the window on screen now syncs first instead of waiting on one in the background, and settings follow between them. The WebDAV and Google Drive fields no longer try to connect on every keystroke: nothing is saved until Connect and test works. A vault folder or address with a space in its name, such as My Notes, no longer syncs as an empty vault.
 
 developer: msalty
 website: https://github.com/msalty/slate
