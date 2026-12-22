@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.11"
+version: "0.0.12"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -42,7 +42,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  The admin page now shows a QR code for each user's vault and each vault folder: scan it on a phone and Slate opens with the server, user and vault folder filled in, ready for the password, which is never in the code. With a vault open in two windows at once, such as the installed app and Chrome on Android, the window on screen now syncs first instead of waiting on one in the background, and settings follow between them. The WebDAV and Google Drive fields no longer try to connect on every keystroke: nothing is saved until Connect and test works. A vault folder or address with a space in its name, such as My Notes, no longer syncs as an empty vault.
+  Shared folders: one folder can now sit inside several people's vaults, where everyone in it can read and write. Sign in at /account/ on your Slate address with your vault's name and password to create one, invite people and accept invitations, or set one up on the admin page. Each person can also change their own password there. If your proxy limits /admin to your LAN, leave /account/ open. To get out of a shared folder, use "Leave shared folder" in Slate or leave it at /account/. The notes then go from your vault without passing through Deleted, and the other members keep them. Update Slate on every device before you share a folder, and never delete a shared folder in Finder or another WebDAV app: older versions and those apps can delete its notes for everyone. Note names also stay out of the container's logs in more cases.
 
 developer: msalty
 website: https://github.com/msalty/slate
