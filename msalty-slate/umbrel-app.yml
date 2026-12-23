@@ -7,11 +7,11 @@ environment:
     services:
       - web
     note: >-
-      The HTTPS address your reverse proxy serves Slate at, such as https://notes.example.com. The admin page shows it to new users as their sync address. Leave empty to show the address the admin page was opened at.
+      The HTTPS address your reverse proxy serves Slate at, such as https://notes.example.com. Slate and its admin and account pages, opened at any other address, are sent there. If they stop opening, correct or clear it. Leave empty to use whichever address was opened.
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.16"
+version: "0.0.17"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -23,11 +23,13 @@ description: >-
   Getting started:
 
 
-  - Open the app and sign in to the admin page as admin, with the password Umbrel shows. Add a user: the page shows their password once.
+  - Right-click Slate in Umbrel, open its environment variables, and set SLATE_URL to the address your proxy serves. Slate and its pages then always open there.
 
-  - In Slate, open Settings → Sync → WebDAV and enter https://<your address>/dav/<name>/ with that user's name and password.
+  - Open the app and sign in as admin, with the password Umbrel shows. Add a user: the page shows their password once.
 
-  - To keep several vaults for one person, such as Work and Personal, add vault folders to their account on the admin page, and enter a folder's name in Slate under "Vault folder on the server".
+  - That user signs in at https://<your address>/account/, which shows them how to set up Slate on each device. Another WebDAV app, such as Finder, uses https://<your address>/dav/<name>/ with the same name and password.
+
+  - To keep several vaults for one person, such as Work and Personal, add vault folders to their account on the admin page, and enter a folder's name in Slate under "Vault folder".
 
 
   Nginx Proxy Manager settings for the proxy host:
@@ -44,7 +46,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  Embed videos and maps in your notes: copy the embed code (the <iframe>) from YouTube, Vimeo, Google Maps, OpenStreetMap or Spotify, paste it on an empty line, and it appears in the note. The note keeps the code as pasted, so the same embed works in Obsidian. For Google Maps, use the code under Share, Embed a map. Embeds from any other site ask before they load, and you can always allow a site on a device; Settings, Editor lists those. Offline an embed shows a card instead, and a printed note shows its link. Update Slate on every device after this.
+  Slate now has a proper sign-in page for users and the admin, in place of the browser's password box. Users and the admin can see which devices sync, and new users are shown how to set up Slate on a phone or computer. You can let people make their own accounts: it is off until you allow it in the admin page, under Server. In Slate opened from this server, Settings, Sync asks only for a username and password, and links to your account page. If SLATE_URL is set, Slate and its pages opened at any other address, such as umbrel.local, are now sent to it, so check that it is right before you update. Devices that already sync through another address keep working. Update Slate on every device after this.
 
 developer: msalty
 website: https://github.com/msalty/slate
