@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.14"
+version: "0.0.15"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -35,6 +35,8 @@ description: >-
 
   - Advanced: client_max_body_size 0; so attachments of any size upload.
 
+  - Advanced: proxy_read_timeout 330s; if AI requests go through Slate's server, so a slow local model has time to answer.
+
   - Cache Assets off, so updates reach every device.
 
   - A custom location for /admin that allows only your LAN (allow 192.168.0.0/16; deny all;). The admin password still applies.
@@ -42,7 +44,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  New admin and account pages that look like Slate, with a page for each job. The admin page opens on a dashboard with free space, the largest vaults and anything that needs attention, and users and shared folders can be searched, filtered and sorted. On the account page, people see how much space their notes take up, set up a device by scanning a QR code, and add a photo. Changing your own password now asks for the current one. The new Archive page restores a removed user, vault folder or shared folder, or deletes it for good, which cannot be undone. In Slate, Shared in the sidebar folds, and sort options moved into the note list's ⋯ menu.
+  Set AI up once, for everyone: the admin page's new AI section holds profiles with a provider, key and models. Make one the default or choose one per user, and Slate offers it on their devices, where nothing is used until they accept. A profile can go through this server, which keeps the key and lets an Ollama on your network work anywhere Slate does, or give devices the settings to connect directly. If it goes through this server and you use Nginx Proxy Manager, add proxy_read_timeout 330s; to the proxy host's Advanced tab. AI keys are kept as plain text in the app's data, so they are in its backups. Also new: with AI set up, Suggest a name proposes a better name for a picture, text file or PDF; a file's menu shows which notes use it; deleting a file still in use asks first; and users can add their name and email address. Update Slate on every device after this.
 
 developer: msalty
 website: https://github.com/msalty/slate
