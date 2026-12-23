@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.15"
+version: "0.0.16"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -44,7 +44,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  Set AI up once, for everyone: the admin page's new AI section holds profiles with a provider, key and models. Make one the default or choose one per user, and Slate offers it on their devices, where nothing is used until they accept. A profile can go through this server, which keeps the key and lets an Ollama on your network work anywhere Slate does, or give devices the settings to connect directly. If it goes through this server and you use Nginx Proxy Manager, add proxy_read_timeout 330s; to the proxy host's Advanced tab. AI keys are kept as plain text in the app's data, so they are in its backups. Also new: with AI set up, Suggest a name proposes a better name for a picture, text file or PDF; a file's menu shows which notes use it; deleting a file still in use asks first; and users can add their name and email address. Update Slate on every device after this.
+  Embed videos and maps in your notes: copy the embed code (the <iframe>) from YouTube, Vimeo, Google Maps, OpenStreetMap or Spotify, paste it on an empty line, and it appears in the note. The note keeps the code as pasted, so the same embed works in Obsidian. For Google Maps, use the code under Share, Embed a map. Embeds from any other site ask before they load, and you can always allow a site on a device; Settings, Editor lists those. Offline an embed shows a card instead, and a printed note shows its link. Update Slate on every device after this.
 
 developer: msalty
 website: https://github.com/msalty/slate
