@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.13"
+version: "0.0.14"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -42,7 +42,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  Share folders without leaving Slate: a new Shared section in the sidebar (under More on a phone) lets you create a shared folder, tick who to invite, accept or decline invitations, and see who is in each folder. An invitation shows as a badge at your next sync. Drag notes into a shared folder to share them. Pictures and files now go into the shared folder with a note, so everyone can see them. For a note you already shared, whoever added its pictures should move it out of the shared folder and back in. The account page now asks which vault folder a shared folder goes in, and warns if Slate might not show it there. Update Slate on every device after this. If Shared does not appear, open the admin page once, then sync again.
+  New admin and account pages that look like Slate, with a page for each job. The admin page opens on a dashboard with free space, the largest vaults and anything that needs attention, and users and shared folders can be searched, filtered and sorted. On the account page, people see how much space their notes take up, set up a device by scanning a QR code, and add a photo. Changing your own password now asks for the current one. The new Archive page restores a removed user, vault folder or shared folder, or deletes it for good, which cannot be undone. In Slate, Shared in the sidebar folds, and sort options moved into the note list's ⋯ menu.
 
 developer: msalty
 website: https://github.com/msalty/slate
