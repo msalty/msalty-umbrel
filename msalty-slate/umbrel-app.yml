@@ -56,9 +56,9 @@ support: https://github.com/msalty/slate/issues
 
 port: 1124
 gallery:
-  - https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/screenshots/01-editor.png
-  - https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/screenshots/05-light.png
-  - https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/screenshots/10-phone-notes.png
+  - https://raw.githubusercontent.com/msalty/slate/4673cf207adfc380b27a0e12ccf386ec0c58dade/screenshots/01-editor.png
+  - https://raw.githubusercontent.com/msalty/slate/4673cf207adfc380b27a0e12ccf386ec0c58dade/screenshots/05-light.png
+  - https://raw.githubusercontent.com/msalty/slate/4673cf207adfc380b27a0e12ccf386ec0c58dade/screenshots/10-phone-notes.png
 path: "/admin"
 requiresHttps: true
 
