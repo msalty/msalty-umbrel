@@ -10,7 +10,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    image: ghcr.io/msalty/slate-bridge-server:0.2.0
+    image: ghcr.io/msalty/slate-bridge-server:0.1.1@sha256:ac811fa7fad862e50b083ca5441e9dfbca9f3b080b02b0d51193e98a99ab1f18
     restart: on-failure
     # The image starts as root, takes over /state, then runs as PUID:PGID.
     volumes:
