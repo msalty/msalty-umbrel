@@ -5,7 +5,7 @@ storage:
 category: files
 name: Slate Bridge
 icon: https://raw.githubusercontent.com/msalty/msalty-umbrel/main/msalty-slate-bridge/icon.svg
-version: "0.1.1"
+version: "0.1.2"
 tagline: Your calendars and contacts as notes in your Slate vault
 description: >-
   Slate Bridge writes your calendars and contacts into your Slate vault as ordinary Markdown files, so meetings show on Slate's agenda and [[Jane Doe]] links to a real person. It only ever reads your accounts, and never changes a calendar or a contact.
@@ -42,7 +42,8 @@ description: >-
 
 
   Keep the Slate app's data in its usual place. If you move it to another drive in Slate's settings, this app no longer finds the vaults, and stops writing.
-releaseNotes: ""
+releaseNotes: >-
+  Slate Bridge now looks like Slate's own admin and account pages, in light, dark and on a phone, and has a new icon: a bridge. Status is now called Overview. For the admin, People lists everyone, with a page for each person. Your accounts, settings and notes are not changed, and everyone signs in again after the update.
 
 developer: msalty
 website: https://github.com/msalty/slate-bridge-docker
