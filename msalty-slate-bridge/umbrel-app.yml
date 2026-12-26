@@ -1,0 +1,64 @@
+manifestVersion: 2.0
+id: msalty-slate-bridge
+storage:
+  dataRoot: data
+category: files
+name: Slate Bridge
+icon: https://raw.githubusercontent.com/msalty/msalty-umbrel/main/msalty-slate-bridge/icon.svg
+version: "0.1.1"
+tagline: Your calendars and contacts as notes in your Slate vault
+description: >-
+  Slate Bridge writes your calendars and contacts into your Slate vault as ordinary Markdown files, so meetings show on Slate's agenda and [[Jane Doe]] links to a real person. It only ever reads your accounts, and never changes a calendar or a contact.
+
+
+  It reads iCloud, Fastmail, Nextcloud and other CalDAV/CardDAV servers, Google, Microsoft 365 and Outlook.com, and calendar links (ICS). It is new: iCloud, Fastmail, Google and Microsoft have not been tried with live accounts yet, so look at what it writes first, with a test user in Slate if you can.
+
+
+  Everyone with a vault in Slate can use it. Each person signs in with their Slate name and password, sets up their own accounts, and syncs into their own vault only.
+
+
+  Getting started:
+
+
+  - Open the app and sign in with your Slate name and password, not Umbrel's.
+
+  - Check your home time zone under Settings. If your Slate syncs one folder of your vault, such as Work, enter it there too.
+
+  - Choose Add account, tick the calendars and contacts to include, and press Save and sync.
+
+  - To see who uses it, sign in as admin, with the password Umbrel shows. The admin does not see anybody's calendars or contacts.
+
+
+  iCloud and Fastmail need an app password. Google and Microsoft need a one-time app registration of your own: the steps are at https://github.com/msalty/slate-bridge-docker#signing-in. Google's sign-in ends on a page that does not load; copy its address and paste it where Slate Bridge asks.
+
+
+  Only one Slate Bridge may write a vault. If the Mac app has been writing yours, quit it first, and delete .backstage/calendar and Contacts/Address Book from your vault, after copying out anything you edited there.
+
+
+  It overwrites or deletes only files it wrote itself and nobody has edited since. Sign-ins are kept encrypted in this app's data, with their key, so Umbrel's backups include both.
+
+
+  Umbrel's sign-in is off for this app, as for Slate, so that people without an Umbrel login can use it. Every page asks for a password of its own.
+
+
+  Keep the Slate app's data in its usual place. If you move it to another drive in Slate's settings, this app no longer finds the vaults, and stops writing.
+releaseNotes: ""
+
+developer: msalty
+website: https://github.com/msalty/slate-bridge-docker
+dependencies:
+  - msalty-slate
+repo: https://github.com/msalty/slate-bridge-docker
+support: https://github.com/msalty/slate-bridge-docker/issues
+
+port: 1125
+gallery: []
+path: ""
+requiresHttps: true
+
+defaultUsername: admin
+defaultPassword: ""
+deterministicPassword: true
+
+submitter: msalty
+submission: https://github.com/msalty/msalty-umbrel

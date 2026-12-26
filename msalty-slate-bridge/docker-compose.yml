@@ -1,0 +1,26 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: msalty-slate-bridge_web_1
+      APP_PORT: 8787
+      # Everyone with a vault in Slate signs in here, not only the Umbrel's
+      # owner, as in the Slate app. Every page asks for its own password.
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    image: ghcr.io/msalty/slate-bridge-server:0.1.1@sha256:ac811fa7fad862e50b083ca5441e9dfbca9f3b080b02b0d51193e98a99ab1f18
+    restart: on-failure
+    # The image starts as root, takes over /state, then runs as PUID:PGID.
+    volumes:
+      # The Slate app's vaults, one folder per user.
+      - ${UMBREL_ROOT}/app-data/msalty-slate/data/vault:/vault
+      - ${APP_DATA_DIR}/data/state:/state
+    environment:
+      # Checks people's Slate passwords by asking the Slate app.
+      SLATE_SERVER: http://msalty-slate_web_1:8080
+      ADMIN_PASSWORD: ${APP_PASSWORD}
+      # The same as the Slate app's.
+      PUID: "1000"
+      PGID: "1000"
