@@ -11,7 +11,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    image: ghcr.io/msalty/slate:0.0.22@sha256:564c95cc11f38116bc2033b7affb859cfc93f0ec47d916f059cf5ab824da0b8c
+    image: ghcr.io/msalty/slate:0.0.23@sha256:8acc37b1a0045947c0f80b1561af2d799e9425da0f5012ef6e91a354039c5c52
     restart: on-failure
     # The image starts as root, sets up its folders, then runs as PUID:PGID.
     volumes:
