@@ -11,7 +11,7 @@ environment:
 category: files
 name: Slate
 icon: https://raw.githubusercontent.com/msalty/slate/2771225f563c7c671a65e340b46609c268ba4141/public/icons/icon-512.png
-version: "0.0.22"
+version: "0.0.23"
 tagline: Local-first Markdown notes, synced to a vault on your Umbrel
 description: >-
   ⚠️ Slate needs HTTPS on a domain you trust. Put a reverse proxy such as Nginx Proxy Manager in front of this app, and connect every device through its address, on the LAN too. Without HTTPS the browser gives Slate no offline use, no install and no encryption.
@@ -46,7 +46,7 @@ description: >-
 
   Umbrel's sign-in is off for this app, because Slate's sync and Finder cannot do it. Every vault, and the admin page, has its own password.
 releaseNotes: >-
-  Hiding or showing the sidebar or the calendar on a computer is now one smooth movement. New in 0.0.21: hiding the sidebar leaves a strip of icons on the left, for All Notes, Tasks, Files and the rest, with the padlock and Settings at the bottom. The folder icon slides the full sidebar over the page, for your folders and tags. ⌘\ or the button beside "All Notes" switches between the two. Coming from 0.0.19 or earlier: update Slate on every device after this. Coming from 0.0.16 or earlier: if SLATE_URL is set, Slate and its pages opened at any other address are now sent to it, so check that it is right before you update.
+  Settings has a new look, with its sections down the side, and on a phone each opens as a screen of its own. Every setting is still there. What was under Editor is now under Appearance, Editor and Quick Add. HTML files have an "Open in browser" button, which opens the page in its own tab, sealed off from your notes. New in 0.0.21: on a computer, hiding the sidebar leaves a strip of icons on the left. Coming from 0.0.19 or earlier: update Slate on every device after this. Coming from 0.0.16 or earlier: if SLATE_URL is set, Slate and its pages opened at any other address are now sent to it, so check that it is right before you update.
 
 developer: msalty
 website: https://github.com/msalty/slate
