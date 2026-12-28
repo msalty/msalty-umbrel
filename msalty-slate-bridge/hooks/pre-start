@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# The bridge mounts the Slate app's photos folder, which Slate makes with the
+# first photo. Docker would make a missing one as root, and Slate, which runs
+# as 1000, could then not save photos in it. So it is made here, as Slate's.
+set -euo pipefail
+
+config="$(dirname "${APP_DATA_DIR}")/msalty-slate/data/config"
+photos="${config}/photos"
+
+if [[ -d "${config}" && ! -e "${photos}" ]]; then
+  install -d -m 700 -o 1000 -g 1000 "${photos}"
+fi
