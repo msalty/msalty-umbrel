@@ -10,12 +10,15 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    image: ghcr.io/msalty/slate-bridge-server:0.1.2@sha256:2d02162aecbdefac7c006c23843c59ebd7aa6ee5307c13dd0c9fa6ca544d177c
+    image: ghcr.io/msalty/slate-bridge-server:0.1.3@sha256:4dbaecbf82d4ca39d831ff56e294c8412fbb7f59085bf13678311ad96f77bb12
     restart: on-failure
     # The image starts as root, takes over /state, then runs as PUID:PGID.
     volumes:
       # The Slate app's vaults, one folder per user.
       - ${UMBREL_ROOT}/app-data/msalty-slate/data/vault:/vault
+      # People's photos from the Slate app, and nothing else of its config, which
+      # has passwords' hashes and keys. hooks/pre-start makes the folder.
+      - ${UMBREL_ROOT}/app-data/msalty-slate/data/config/photos:/photos:ro
       - ${APP_DATA_DIR}/data/state:/state
     environment:
       # Checks people's Slate passwords by asking the Slate app.
